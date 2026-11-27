@@ -1,0 +1,92 @@
+{
+  "prompts": {
+    "welcome": {
+      "te": "నమస్కారం! మీరు ఎక్కడి నుండి ఎక్కడికి ప్రయాణించాలనుకుంటున్నారు? ఉదాహరణకు: 'సికింద్రాబాద్ నుండి విశాఖపట్నం'.",
+      "en": "Hello! Where would you like to travel from and to? For example: 'Secunderabad to Visakhapatnam'."
+    },
+    "missing_origin": {
+      "te": "మీరు {destination} వెళ్లాలనుకుంటున్నారు. దయచేసి మీరు ఏ స్టేషన్ లేదా నగరం నుండి బయలుదేరుతున్నారో చెప్పండి.",
+      "en": "You want to reach {destination}. Please tell me which station or city you are starting from."
+    },
+    "missing_destination": {
+      "te": "మీరు {origin} నుండి బయలుదేరుతున్నారు. దయచేసి మీరు ఎక్కడికి వెళ్లాలనుకుంటున్నారో చెప్పండి.",
+      "en": "You are departing from {origin}. Where would you like to travel to?"
+    },
+    "unsupported_destination": {
+      "te": "క్షమించండి, మీరు పేర్కొన్న గమ్యస్థానం ప్రస్తుతం మా పరిధిలో అందుబాటులో లేదు. దయచేసి విశాఖపట్నం, రాజమండ్రి, సికింద్రాబాద్ లేదా విజయవాడ వంటి ప్రదేశాలను ప్రయత్నించండి.",
+      "en": "Sorry, the location you mentioned is not currently supported in our local network. Please try destinations like Visakhapatnam, Rajahmundry, Secunderabad, or Vijayawada."
+    },
+    "ambiguous_apollo_vizag": {
+      "te": "విశాఖపట్నంలో బహుళ అపోలో హాస్పిటల్ శాఖలు ఉన్నాయి: 1. అపోలో హెల్త్ సిటీ (అరిలోవ) లేదా 2. అపోలో హాస్పిటల్స్ (రామ్ నగర్). మీరు ఏ శాఖకు వెళ్లాలనుకుంటున్నారు?",
+      "en": "There are multiple Apollo Hospital branches in Visakhapatnam: 1. Apollo Health City (Arilova) or 2. Apollo Hospitals (Ram Nagar). Which branch would you like to visit?"
+    },
+    "confirm_journey": {
+      "te": "మీరు {origin} నుండి {destination} వరకు ప్రయాణాన్ని ప్లాన్ చేయాలనుకుంటున్నారా? నిర్ధారించడానికి 'అవును' లేదా మార్చడానికి 'మళ్ళీ' అని చెప్పండి.",
+      "en": "Would you like to plan a journey from {origin} to {destination}? Say 'Yes' to confirm or 'Retry' to change."
+    },
+    "confirmed_proceed": {
+      "te": "{origin} నుండి {destination} ప్రయాణ వివరాలు విజయవంతంగా నిర్ధారించబడ్డాయి. డెమో రైలు సమాచారం సిద్ధంగా ఉంది.",
+      "en": "Journey from {origin} to {destination} confirmed. Demo train information is ready."
+    },
+    "cancelled_retry": {
+      "te": "సరే, మీ ప్రయాణాన్ని మళ్ళీ ప్లాన్ చేద్దాం. దయచేసి మీ ప్రారంభ మరియు గమ్యస్థానాలను మళ్ళీ చెప్పండి.",
+      "en": "Alright, let's replan your journey. Please state your starting and destination places again."
+    },
+    "restart_journey": {
+      "te": "ప్రయాణ ప్రణాళిక ప్రారంభ స్థితికి మార్చబడింది. మీరు ఇప్పుడు రాజమండ్రి నుండి విశాఖపట్నం అపోలో హాస్పిటల్ డెమో ప్రయాణాన్ని ప్రారంభించవచ్చు.",
+      "en": "Journey planner has been reset. You can now start the supported demo journey from Rajahmundry to Visakhapatnam Apollo Hospital."
+    },
+    "back_action": {
+      "te": "మునుపటి దశకు వెళ్ళాము. దయచేసి కొనసాగించండి.",
+      "en": "Returned to previous step. Please continue."
+    },
+    "unrecognized_input": {
+      "te": "క్షమించండి, మీ ప్రయాణ వివరాలు స్పష్టంగా అర్థం కాలేదు. దయచేసి 'సికింద్రాబాద్ నుండి వైజాగ్' లేదా 'రాజమండ్రి నుండి అపోలో హాస్పిటల్' అని స్పష్టంగా చెప్పండి.",
+      "en": "Sorry, I could not clearly understand your journey details. Please say e.g., 'Secunderabad to Vizag' or 'Rajahmundry to Apollo Hospital'."
+    },
+    "invalid_branch_choice": {
+      "te": "దయచేసి సరైన శాఖను ఎంచుకోండి: 'అరిలోవ' లేదా 'రామ్ నగర్'.",
+      "en": "Please choose a valid branch: 'Arilova' or 'Ram Nagar'."
+    },
+    "trains_available": {
+      "te": "{origin} నుండి {destination} వరకు డెమో రైలు ప్రయాణ ఎంపికలు సిద్ధంగా ఉన్నాయి. దయచేసి క్రింది డెమో రైలు కార్డ్ నుండి ఒకదాన్ని ఎంచుకోండి.",
+      "en": "Demo railway options from {origin} to {destination} are ready. Please select an option below."
+    },
+    "train_selected": {
+      "te": "మీరు {train_name} రైలును ఎంచుకున్నారు. {origin} నుండి {destination} ప్రయాణం నిర్ధారించబడింది.",
+      "en": "You selected {train_name}. Journey from {origin} to {destination} is confirmed."
+    },
+    "invalid_train_selection": {
+      "te": "దయచేసి అందుబాటులో ఉన్న డెమో రైళ్లలో ఒకదాన్ని ఎంచుకోండి (ఉదాహరణకు: 'ఆప్షన్ 1' లేదా బటన్ నొక్కండి).",
+      "en": "Please choose one of the available demo train options (e.g., 'Option 1' or click Select)."
+    },
+    "no_trains_found": {
+      "te": "ఈ డెమో ప్రోటోటైప్‌లో {origin} నుండి {destination} వరకు రైళ్లు అందుబాటులో లేవు. ప్రస్తుతం రాజమండ్రి (RJY) నుండి విశాఖపట్నం (VSKP) డెమో ప్రయాణం మాత్రమే అందుబాటులో ఉంది. దయచేసి 'మద్దతు ఉన్న ప్రయాణం' ఎంచుకోండి లేదా మార్గాన్ని మార్చండి.",
+      "en": "No demo trains found for route from {origin} to {destination} in this MVP prototype. The supported demo journey is Rajahmundry (RJY) to Visakhapatnam (VSKP). Please select 'Plan Supported Journey' or change your route."
+    },
+    "guide_intro_arilova": {
+      "te": "మీరు విశాఖపట్నం రైల్వే స్టేషన్కు చేరుకున్నారు. మీ గమ్యస్థానం అపోలో హెల్త్ సిటీ, అరిలొవా. అక్కడికి వెళ్లడానికి ఆటో లేదా క్యాబ్ ఎంచుకోవచ్చు.",
+      "en": "You have reached Visakhapatnam Railway Station. Your destination is Apollo Health City, Arilova. You can choose an auto or cab to continue."
+    },
+    "guide_intro_ram_nagar": {
+      "te": "మీరు విశాఖపట్నం రైల్వే స్టేషన్కు చేరుకున్నారు. మీ గమ్యస్థానం అపోలో హాస్పిటల్స్, రామ్ నగర్. అక్కడికి వెళ్లడానికి ఆటో, క్యాబ్ లేదా కాలినడక ఎంచుకోవచ్చు.",
+      "en": "You have reached Visakhapatnam Railway Station. Your destination is Apollo Hospitals, Ram Nagar. You can choose an auto, cab, or walking to continue."
+    },
+    "invalid_transport_selection": {
+      "te": "దయచేసి సరైన ప్రయాణ ఎంపికను ఎంచుకోండి: ఆటో-రిక్షా లేదా క్యాబ్.",
+      "en": "Please choose a valid onward transport option: Auto-rickshaw or Cab."
+    },
+    "walking_not_recommended_arilova": {
+      "te": "అపోలో హెల్త్ సిటీ (అరిలోవ) రైల్వే స్టేషన్ నుండి చాలా దూరంలో ఉన్నందున కాలినడక అనుకూలం కాదు. దయచేసి ఆటో లేదా క్యాబ్ ఎంచుకోండి.",
+      "en": "Apollo Health City, Arilova is located at a significant distance from Visakhapatnam Railway Station and walking is not appropriate. Please choose an Auto-rickshaw or Cab."
+    },
+    "last_mile_ready": {
+      "te": "విశాఖపట్నం రైల్వే స్టేషన్ నుండి {destination} కు మీ {transport} మార్గదర్శకాలు సిద్ధంగా ఉన్నాయి. రూట్ చూడటానికి మీరు 'గూగుల్ మ్యాప్స్‌లో తెరవండి' బటన్ నొక్కవచ్చు.",
+      "en": "Here are your {transport} directions from Visakhapatnam Railway Station to {destination}. You can click 'Open Google Maps' to view directions."
+    },
+    "last_mile_disclaimer": {
+      "te": "గమనిక: ఇవి ప్రయాణ దిశానిర్దేశం మరియు ఎంపికలు మాత్రమే, వాహన బుకింగ్ సేవ కాదు. ప్రత్యక్ష లొకేషన్ ట్రాకింగ్ చేయబడదు.",
+      "en": "Note: These are travel choices and directional guidance only, not a vehicle booking service. Live location is not tracked."
+    }
+  }
+}

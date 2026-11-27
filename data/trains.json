@@ -1,0 +1,70 @@
+{
+  "trains": [
+    {
+      "id": "demo_train_a",
+      "train_number": "DEMO-01",
+      "name_en": "Demo Express A (Fictional)",
+      "name_te": "డెమో ఎక్స్‌ప్రెస్ ఎ (కల్పితం)",
+      "origin_code": "RJY",
+      "origin_name_en": "Rajahmundry",
+      "origin_name_te": "రాజమండ్రి",
+      "destination_code": "VSKP",
+      "destination_name_en": "Visakhapatnam Junction",
+      "destination_name_te": "విశాఖపట్నం జంక్షన్",
+      "departure_time": "08:15 (Simulated)",
+      "arrival_time": "12:30 (Simulated)",
+      "duration": "4h 15m (Simulated)",
+      "data_status": "demo",
+      "data_source": "Illustrative Fictional Demo Dataset - Wispr Flow Hackathon 2026",
+      "last_verified": "2026-11-27",
+      "demo_disclaimer_en": "DEMO DATA — NOT LIVE RAILWAY INFORMATION",
+      "demo_disclaimer_te": "డెమో సమాచారం — లైవ్ రైల్వే సమాచారం కాదు",
+      "frequency": "Simulated Daily",
+      "aliases": [
+        "1",
+        "option 1",
+        "first",
+        "demo express a",
+        "demo a",
+        "demo-01",
+        "ఒకటి",
+        "మొదటిది",
+        "డెమో ఎక్స్‌ప్రెస్ ఎ",
+        "డెమో ఎ"
+      ]
+    },
+    {
+      "id": "demo_train_b",
+      "train_number": "DEMO-02",
+      "name_en": "Demo Express B (Fictional)",
+      "name_te": "డెమో ఎక్స్‌ప్రెస్ బి (కల్పితం)",
+      "origin_code": "RJY",
+      "origin_name_en": "Rajahmundry",
+      "origin_name_te": "రాజమండ్రి",
+      "destination_code": "VSKP",
+      "destination_name_en": "Visakhapatnam Junction",
+      "destination_name_te": "విశాఖపట్నం జంక్షన్",
+      "departure_time": "14:20 (Simulated)",
+      "arrival_time": "18:45 (Simulated)",
+      "duration": "4h 25m (Simulated)",
+      "data_status": "demo",
+      "data_source": "Illustrative Fictional Demo Dataset - Wispr Flow Hackathon 2026",
+      "last_verified": "2026-11-27",
+      "demo_disclaimer_en": "DEMO DATA — NOT LIVE RAILWAY INFORMATION",
+      "demo_disclaimer_te": "డెమో సమాచారం — లైవ్ రైల్వే సమాచారం కాదు",
+      "frequency": "Simulated Daily",
+      "aliases": [
+        "2",
+        "option 2",
+        "second",
+        "demo express b",
+        "demo b",
+        "demo-02",
+        "రెండు",
+        "రెండవది",
+        "డెమో ఎక్స్‌ప్రెస్ బి",
+        "డెమో బి"
+      ]
+    }
+  ]
+}

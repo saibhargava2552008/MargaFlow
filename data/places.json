@@ -1,0 +1,229 @@
+{
+  "places": [
+    {
+      "id": "secunderabad",
+      "name_en": "Secunderabad",
+      "name_te": "సికింద్రాబాద్",
+      "type": "station",
+      "code": "SC",
+      "aliases": [
+        "secunderabad",
+        "secunderabad junction",
+        "sc",
+        "సికింద్రాబాద్",
+        "సికింద్రాబాద్ జంక్షన్",
+        "సికిందరాబాద్"
+      ]
+    },
+    {
+      "id": "hyderabad",
+      "name_en": "Hyderabad",
+      "name_te": "హైదరాబాద్",
+      "type": "city",
+      "nearest_station": "HYB",
+      "aliases": [
+        "hyderabad",
+        "hyd",
+        "nampally",
+        "హైదరాబాద్",
+        "నాంపల్లి"
+      ]
+    },
+    {
+      "id": "visakhapatnam",
+      "name_en": "Visakhapatnam",
+      "name_te": "విశాఖపట్నం",
+      "type": "city",
+      "nearest_station": "VSKP",
+      "aliases": [
+        "visakhapatnam",
+        "vizag",
+        "waltair",
+        "vskp",
+        "విశాఖపట్నం",
+        "వైజాగ్",
+        "విశాఖ",
+        "వాల్తేరు"
+      ]
+    },
+    {
+      "id": "rajahmundry",
+      "name_en": "Rajahmundry",
+      "name_te": "రాజమండ్రి",
+      "type": "city",
+      "nearest_station": "RJY",
+      "aliases": [
+        "rajahmundry",
+        "rajamahendravaram",
+        "rjy",
+        "రాజమండ్రి",
+        "రాజమహేంద్రవరం",
+        "రాజమండ్రి జంక్షన్"
+      ]
+    },
+    {
+      "id": "vijayawada",
+      "name_en": "Vijayawada",
+      "name_te": "విజయవాడ",
+      "type": "station",
+      "code": "BZA",
+      "aliases": [
+        "vijayawada",
+        "bezawada",
+        "bza",
+        "విజయవాడ",
+        "బెజవాడ"
+      ]
+    },
+    {
+      "id": "tirupati",
+      "name_en": "Tirupati",
+      "name_te": "తిరుపతి",
+      "type": "station",
+      "code": "TPTY",
+      "aliases": [
+        "tirupati",
+        "tpty",
+        "తిరుపతి"
+      ]
+    },
+    {
+      "id": "guntur",
+      "name_en": "Guntur",
+      "name_te": "గుంటూరు",
+      "type": "station",
+      "code": "GNT",
+      "aliases": [
+        "guntur",
+        "gnt",
+        "గుంటూరు"
+      ]
+    },
+    {
+      "id": "apollo_hospital_vizag",
+      "name_en": "Apollo Hospital, Visakhapatnam",
+      "name_te": "అపోలో హాస్పిటల్, విశాఖపట్నం",
+      "type": "hospital",
+      "city_id": "visakhapatnam",
+      "is_ambiguous": true,
+      "aliases": [
+        "apollo hospital",
+        "apollo hospitals",
+        "apollo",
+        "అపోలో హాస్పిటల్",
+        "అపోలో ఆసుపత్రి",
+        "అపోలో హాస్పిటల్స్",
+        "అపోలో"
+      ],
+      "branches": [
+        {
+          "id": "apollo_arilova",
+          "name_en": "Apollo Health City, Arilova",
+          "name_te": "అపోలో హెల్త్ సిటీ, అరిలోవ",
+          "code": "ARILOVA",
+          "address": "Plot No: 1, Arilova, Chinagadali, Visakhapatnam, Andhra Pradesh - 530040",
+          "postal_code": "530040",
+          "maps_destination": "Apollo Health City, Arilova, Plot No: 1, Chinagadali, Visakhapatnam, Andhra Pradesh - 530040",
+          "allowed_transports": ["auto", "cab"],
+          "aliases": [
+            "arilova",
+            "health city",
+            "apollo arilova",
+            "apollo health city",
+            "అరిలోవ",
+            "హెల్త్ సిటీ",
+            "అపోలో అరిలోవ",
+            "అపోలో హెల్త్ సిటీ"
+          ],
+          "directions": {
+            "auto": {
+              "en": [
+                "Follow official station exit signage toward the designated auto-rickshaw pickup area.",
+                "Inquire with station helpdesk or authorised railway staff if you need assistance locating the stand.",
+                "Request the auto-rickshaw driver to proceed to Apollo Health City, Arilova.",
+                "Alight at the main hospital entrance gate."
+              ],
+              "te": [
+                "అధికారిక ఆటో-రిక్షా పికప్ ప్రదేశం వైపు స్టేషన్ నిష్క్రమణ బోర్డులను అనుసరించండి.",
+                "స్టాండ్‌ను కనుగొనడంలో సహాయం కావాలంటే స్టేషన్ హెల్ప్‌డెస్క్ లేదా అధీకృత సిబ్బందిని అడగండి.",
+                "డ్రైవర్‌ను అరిలోవలోని అపోలో హెల్త్ సిటీకి తీసుకెళ్లమని కోరండి.",
+                "ప్రధాన ఆసుపత్రి ప్రవేశ ద్వారం వద్ద చేరుకుంటారు."
+              ]
+            },
+            "cab": {
+              "en": [
+                "Follow station signage to the designated vehicle and taxi pickup area.",
+                "Confirm drop location as 'Apollo Health City, Arilova, Visakhapatnam'.",
+                "Board your vehicle and proceed directly to the hospital entrance."
+              ],
+              "te": [
+                "కేటాయించిన వాహన మరియు ట్యాక్సీ పికప్ ప్రదేశం వైపు స్టేషన్ బోర్డులను అనుసరించండి.",
+                "గమ్యస్థానాన్ని 'అపోలో హెల్త్ సిటీ, అరిలోవ, విశాఖపట్నం' అని నిర్ధారించండి.",
+                "వాహనం ఎక్కి నేరుగా ఆసుపత్రి ప్రవేశ ద్వారానికి చేరుకోండి."
+              ]
+            }
+          }
+        },
+        {
+          "id": "apollo_ram_nagar",
+          "name_en": "Apollo Hospitals, Ram Nagar",
+          "name_te": "అపోలో హాస్పిటల్స్, రామ్ నగర్",
+          "code": "RAM_NAGAR",
+          "address": "Door No. 10, Executive Court, 50-80, Waltair Main Road, opposite Daspalla, Ram Nagar, Visakhapatnam, Andhra Pradesh - 530002",
+          "postal_code": "530002",
+          "maps_destination": "Apollo Hospitals, Ram Nagar, Door No. 10, Executive Court, 50-80, Waltair Main Road, opposite Daspalla, Ram Nagar, Visakhapatnam, Andhra Pradesh - 530002",
+          "allowed_transports": ["auto", "cab", "walking"],
+          "aliases": [
+            "ram nagar",
+            "ramnagar",
+            "apollo ram nagar",
+            "రామ్ నగర్",
+            "రామ్‌నగర్",
+            "అపోలో రామ్ నగర్",
+            "రాంనగర్"
+          ],
+          "directions": {
+            "auto": {
+              "en": [
+                "Follow station exit signage to the designated station auto stand.",
+                "Ask an authorised station official if you need directions to the stand.",
+                "Inform the driver your destination is Apollo Hospitals, Ram Nagar.",
+                "Alight at the hospital entrance."
+              ],
+              "te": [
+                "కేటాయించిన స్టేషన్ ఆటో స్టాండ్ వైపు స్టేషన్ నిష్క్రమణ బోర్డులను అనుసరించండి.",
+                "దిశానిర్దేశం కోసం అవసరమైతే అధీకృత స్టేషన్ సిబ్బందిని అడగండి.",
+                "మీ గమ్యస్థానం రామ్ నగర్‌లోని అపోలో హాస్పిటల్స్ అని డ్రైవర్‌కు చెప్పండి.",
+                "ఆసుపత్రి ప్రవేశ ద్వారం వద్ద చేరుకుంటారు."
+              ]
+            },
+            "cab": {
+              "en": [
+                "Follow station signage to the designated taxi and cab pickup point.",
+                "Confirm drop location as 'Apollo Hospitals, Ram Nagar, Visakhapatnam'.",
+                "Proceed directly to the hospital entrance."
+              ],
+              "te": [
+                "కేటాయించిన ట్యాక్సీ మరియు క్యాబ్ పికప్ పాయింట్ వైపు స్టేషన్ బోర్డులను అనుసరించండి.",
+                "డ్రాప్ లొకేషన్‌ను 'అపోలో హాస్పిటల్స్, రామ్ నగర్, విశాఖపట్నం' అని నిర్ధారించండి.",
+                "నేరుగా ఆసుపత్రి ప్రవేశ ద్వారానికి చేరుకోండి."
+              ]
+            },
+            "walking": {
+              "en": [
+                "Exit the station concourse following pedestrian directional signage.",
+                "Consult station staff or local signage toward Ram Nagar.",
+                "Proceed on foot toward Apollo Hospitals, Ram Nagar. (Note: Only suitable if traveling with light luggage)."
+              ],
+              "te": [
+                "పాదచారుల దిశా బోర్డులను అనుసరించి స్టేషన్ నుండి బయటకు రండి.",
+                "రామ్ నగర్ వైపు మార్గం కోసం స్టేషన్ సిబ్బందిని లేదా బోర్డులను సంప్రదించండి.",
+                "రామ్ నగర్‌లోని అపోలో హాస్పిటల్స్ వైపు కాలినడకన కొనసాగండి. (గమనిక: తక్కువ లగేజ్ ఉన్నప్పుడు మాత్రమే అనుకూలం)."
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

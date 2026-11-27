@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MargaFlow | Voice-First Railway Journey Assistant</title>
+  <meta name="description" content="Voice-first railway journey assistance web app supporting Telugu and English for Indian Railways passengers.">
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Ramabhadra&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-container">
+      <div class="brand-group">
+        <div class="logo-wrapper">
+          <img src="/assets/logo.svg" alt="MargaFlow Logo" class="brand-logo" width="48" height="48">
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-name">MargaFlow <span class="brand-accent">మార్గఫ్లో</span></h1>
+          <p class="brand-tagline" data-i18n="tagline">Voice-First Railway Journey Assistant</p>
+        </div>
+      </div>
+
+      <!-- Language Selector & System Status -->
+      <div class="header-controls">
+        <div class="lang-selector-card" role="group" aria-label="Language selection">
+          <span class="lang-icon" aria-hidden="true">🌐</span>
+          <button type="button" class="lang-btn active" id="btn-lang-te" data-lang="te" aria-pressed="true">
+            తెలుగు
+          </button>
+          <button type="button" class="lang-btn" id="btn-lang-en" data-lang="en" aria-pressed="false">
+            English
+          </button>
+        </div>
+
+        <div class="status-badge" id="backend-status-badge" title="Checking backend health...">
+          <span class="status-indicator ping" id="status-indicator"></span>
+          <span class="status-label" id="status-label">Checking API...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <section class="hero-section">
+      <div class="container hero-container">
+        <!-- Hackathon Tag -->
+        <div class="badge-banner">
+          <span class="badge-icon">🎙️</span>
+          <span class="badge-text" data-i18n="hackathonBadge">Wispr Flow × Scaler India Runs on Voice Hackathon 2026</span>
+        </div>
+
+        <h2 class="hero-title" data-i18n="heroTitle">
+          మీ గమ్యాన్ని మాట్లాడండి, మార్గాన్ని మేము చూపుతాము.
+        </h2>
+        <p class="hero-subtitle" data-i18n="heroSubtitle">
+          సాధారణ ప్రయాణికుల కోసం రూపొందించబడిన వాయిస్-ఆధారిత రైలు ప్రయాణ సహాయకుడు. తెలుగు మరియు ఆంగ్లంలో సులభమైన సంభాషణలతో ప్రయాణాన్ని ప్లాన్ చేసుకోండి.
+        </p>
+
+        <!-- INTERACTIVE VOICE CONSOLE & CONVERSATION ENGINE -->
+        <div class="card voice-console-card" id="voice-console">
+          <div class="voice-console-header">
+            <div class="console-title-group">
+              <span class="console-icon">🎙️</span>
+              <div>
+                <h3 class="console-title" data-i18n="voiceConsoleTitle">వాయిస్ ఇంటరాక్షన్ కన్సోల్</h3>
+                <p class="console-subtitle" data-i18n="voiceConsoleSubtitle">నొక్కండి మరియు మాట్లాడండి • Telugu (te-IN) &amp; English (en-IN)</p>
+              </div>
+            </div>
+
+            <div class="console-meta-badges">
+              <!-- Active recognition locale pill -->
+              <span class="badge-pill" id="badge-voice-lang">
+                <span class="dot-active"></span>
+                <span id="label-voice-locale">Locale: te-IN</span>
+              </span>
+              <!-- Conversation stage badge -->
+              <span class="badge-pill badge-stage" id="badge-stage-status">
+                <span id="label-stage-status">Stage: listen</span>
+              </span>
+              <!-- TTS Voice Status Pill -->
+              <span class="badge-pill badge-tts" id="badge-tts-status" title="Speech Synthesis Status">
+                <span id="label-tts-status">TTS: Checking...</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Notification / Error Banner -->
+          <div class="voice-alert hidden" id="voice-alert-banner" role="alert" aria-live="assertive">
+            <span class="alert-symbol" id="alert-symbol">⚠️</span>
+            <div class="alert-body">
+              <strong id="alert-title">శ్రద్ధ:</strong>
+              <p id="alert-desc">సందేశం</p>
+            </div>
+            <button type="button" class="btn-alert-dismiss" id="btn-dismiss-alert" aria-label="Dismiss alert">✕</button>
+          </div>
+
+          <!-- Main Microphone Interaction Zone -->
+          <div class="mic-zone">
+            <!-- Pulsing Rings -->
+            <div class="mic-pulse-ring" id="pulse-ring-1"></div>
+            <div class="mic-pulse-ring" id="pulse-ring-2"></div>
+
+            <!-- Big Accessible Microphone Button -->
+            <button type="button" 
+                    class="mic-btn" 
+                    id="btn-mic-main" 
+                    aria-label="Start voice listening"
+                    aria-pressed="false"
+                    title="వాయిస్ ప్రారంభించడానికి నొక్కండి / Click to start listening">
+              <svg class="mic-svg-icon" viewBox="0 0 24 24" fill="currentColor" width="40" height="40" aria-hidden="true">
+                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+              </svg>
+            </button>
+
+            <!-- Soundwave animation bars -->
+            <div class="sound-wave-bars" id="sound-wave-bars" aria-hidden="true">
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+              <span class="wave-bar"></span>
+            </div>
+
+            <!-- Status Indicator Label -->
+            <div class="voice-status-display" aria-live="polite">
+              <span class="voice-status-text" id="voice-status-text" data-i18n="statusIdle">వాయిస్ ప్రారంభించడానికి మైక్రోఫోన్ నొక్కండి</span>
+            </div>
+          </div>
+
+          <!-- Action Controls Toolbar -->
+          <div class="voice-actions-toolbar" role="group" aria-label="Voice Controls">
+            <button type="button" class="btn btn-primary" id="btn-voice-start" data-i18n="btnStartListening">
+              <span class="btn-icon">▶</span> ప్రారంభించండి (Start)
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-voice-stop" disabled data-i18n="btnStopListening">
+              <span class="btn-icon">⏹</span> ఆపండి (Stop)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-voice-retry" data-i18n="btnRetryListening">
+              <span class="btn-icon">🔄</span> మళ్ళీ ప్రయత్నించండి (Retry)
+            </button>
+            <button type="button" class="btn btn-speak" id="btn-voice-test-speak" data-i18n="btnTestSpeak">
+              <span class="btn-icon">🔊</span> స్పీచ్ పరీక్షించండి (Test Voice)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-voice-back" data-i18n="btnBack">
+              <span class="btn-icon">⬅️</span> వెనక్కి (Back)
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-voice-restart" data-i18n="btnRestart">
+              <span class="btn-icon">⏮️</span> రీస్టార్ట్ (Restart)
+            </button>
+          </div>
+
+          <!-- Live Transcript Card -->
+          <div class="transcript-box" aria-live="polite">
+            <div class="transcript-header">
+              <div class="transcript-title-wrap">
+                <span class="transcript-icon">📝</span>
+                <span class="transcript-title" data-i18n="lblRecognizedTranscript">గుర్తించబడిన మాటలు (Recognized Transcript):</span>
+              </div>
+              <div class="transcript-tools">
+                <span class="word-counter" id="transcript-count">0 పదాలు</span>
+                <button type="button" class="btn-text-action" id="btn-send-turn" title="Send to Assistant" data-i18n="btnSendTurn">
+                  🚀 పంపండి (Plan)
+                </button>
+                <button type="button" class="btn-text-action" id="btn-copy-transcript" title="Copy transcript" data-i18n="btnCopy">
+                  కాపీ చేయండి
+                </button>
+                <button type="button" class="btn-text-action" id="btn-clear-transcript" title="Clear text" data-i18n="btnClear">
+                  క్లియర్
+                </button>
+              </div>
+            </div>
+
+            <div class="transcript-content" id="transcript-content">
+              <span class="transcript-final" id="transcript-final"></span>
+              <span class="transcript-interim" id="transcript-interim" data-i18n="placeholderListening">మీరు మాట్లాడే మాటలు ఇక్కడ ప్రత్యక్షంగా కనిపిస్తాయి...</span>
+            </div>
+          </div>
+
+          <!-- ASSISTANT DIALOGUE & INTERACTIVE JOURNEY GUIDANCE (MILESTONE 3) -->
+          <div class="assistant-dialogue-box" id="assistant-dialogue-box">
+            <div class="dialogue-header">
+              <div class="dialogue-avatar">🤖</div>
+              <div class="dialogue-meta">
+                <span class="dialogue-title" data-i18n="assistantTitle">మార్గఫ్లో సహాయకుడు (MargaFlow Assistant):</span>
+                <span class="dialogue-status-badge" id="dialogue-status-badge">సిద్ధంగా ఉంది</span>
+              </div>
+            </div>
+
+            <div class="dialogue-bubble" id="dialogue-bubble-text">
+              నమస్కారం! మీరు ఎక్కడి నుండి ఎక్కడికి ప్రయాణించాలనుకుంటున్నారు? ఉదాహరణకు: 'సికింద్రాబాద్ నుండి విశాఖపట్నం' లేదా 'రాజమండ్రి నుండి అపోలో హాస్పిటల్'.
+            </div>
+
+            <!-- Structured Journey Badges -->
+            <div class="structured-journey-card hidden" id="structured-journey-card">
+              <div class="journey-badge-item">
+                <span class="journey-lbl" data-i18n="lblOrigin">ప్రారంభ స్టేషన్:</span>
+                <strong class="journey-val" id="journey-val-origin">--</strong>
+              </div>
+              <span class="journey-arrow">➔</span>
+              <div class="journey-badge-item">
+                <span class="journey-lbl" data-i18n="lblDestination">గమ్యస్థానం:</span>
+                <strong class="journey-val" id="journey-val-destination">--</strong>
+              </div>
+              <div class="journey-badge-item" id="journey-item-branch" style="display: none;">
+                <span class="journey-lbl" data-i18n="lblBranch">శాఖ:</span>
+                <strong class="journey-val" id="journey-val-branch">--</strong>
+              </div>
+              <div class="journey-badge-item" id="journey-item-train" style="display: none;">
+                <span class="journey-lbl" data-i18n="lblTrain">ఎంచుకున్న రైలు:</span>
+                <strong class="journey-val" id="journey-val-train">--</strong>
+              </div>
+              <div class="journey-badge-item" id="journey-item-transport" style="display: none;">
+                <span class="journey-lbl" data-i18n="lblTransport">రవాణా:</span>
+                <strong class="journey-val" id="journey-val-transport">--</strong>
+              </div>
+            </div>
+
+            <!-- Clarification & Quick Option Pills -->
+            <div class="dialogue-options-group" id="dialogue-options-group">
+              <!-- Rendered dynamically e.g. Branch Choices or Confirm/Retry -->
+            </div>
+
+            <!-- Railway Journey Cards (Milestone 4) -->
+            <div class="train-cards-container hidden" id="train-cards-container" aria-label="Railway journey options">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Last-Mile Doorstep Guidance (Milestone 5) -->
+            <div class="lastmile-container hidden" id="lastmile-container" aria-label="Last-Mile Doorstep Guidance">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- Typing & Tapping Fallback Card -->
+          <div class="fallback-box">
+            <div class="fallback-header">
+              <span class="fallback-icon">⌨️</span>
+              <span class="fallback-title" data-i18n="lblTypingFallback">ధ్వని లేదా మైక్రోఫోన్ సమస్య ఉన్నదా? టైప్ చేయండి:</span>
+            </div>
+            <div class="fallback-input-row">
+              <input type="text" 
+                     id="input-text-fallback" 
+                     class="fallback-input" 
+                     placeholder="ఉదాహరణ: సికింద్రాబాద్ నుండి వైజాగ్ లోని అపోలో హాస్పిటల్"
+                     aria-label="Text fallback destination input">
+              <button type="button" class="btn btn-secondary" id="btn-submit-fallback" data-i18n="btnSubmitFallback">
+                జతచేయండి (Add)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE SPEECH RECOGNITION DIAGNOSTIC PANEL (REAL-TIME EVENT MONITOR - COLLAPSED BY DEFAULT) -->
+        <details class="diagnostic-collapsible" id="voice-diagnostic-details">
+          <summary class="diagnostic-summary">
+            <span class="diagnostic-summary-badge">🛠️ Developer Diagnostics</span>
+            <span class="diagnostic-summary-title">Web Speech Recognition Diagnostics</span>
+            <span class="diagnostic-summary-hint">(Click to expand developer live monitor)</span>
+          </summary>
+          <div class="card diagnostic-card" id="voice-diagnostic-panel">
+          <div class="diagnostic-header">
+            <div class="diagnostic-title-wrap">
+              <span class="diagnostic-badge-live">LIVE MONITOR</span>
+              <h3 class="diagnostic-title">🛠️ Web Speech Recognition Live Diagnostics</h3>
+              <p class="diagnostic-subtitle">Real-time tracing of browser events, audio capture, locales, and transcripts</p>
+            </div>
+            <div class="diagnostic-header-actions">
+              <button type="button" class="btn btn-sm btn-outline" id="btn-diag-clear">Clear Logs</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btn-diag-copy">Copy Diagnostic Report</button>
+            </div>
+          </div>
+
+          <!-- Real-Time Metrics & State Badges Grid -->
+          <div class="diag-metrics-grid">
+            <div class="diag-metric-box">
+              <span class="diag-metric-label">Status</span>
+              <span class="diag-metric-val pill pill-idle" id="diag-val-status">IDLE</span>
+            </div>
+            <div class="diag-metric-box">
+              <span class="diag-metric-label">Target Locale</span>
+              <span class="diag-metric-val" id="diag-val-locale">te-IN</span>
+              <div class="diag-quick-toggles">
+                <button type="button" class="btn-micro active" id="btn-diag-set-te">Telugu (te-IN)</button>
+                <button type="button" class="btn-micro" id="btn-diag-set-en">English (en-IN)</button>
+              </div>
+            </div>
+            <div class="diag-metric-box">
+              <span class="diag-metric-label">Recognition Mode</span>
+              <span class="diag-metric-val" id="diag-val-continuous">continuous: false (Turn)</span>
+              <div class="diag-quick-toggles">
+                <button type="button" class="btn-micro" id="btn-diag-toggle-continuous">Toggle Mode</button>
+              </div>
+            </div>
+            <div class="diag-metric-box">
+              <span class="diag-metric-label">Transcript Received?</span>
+              <span class="diag-metric-val pill pill-danger" id="diag-val-transcript-status">NO (0 chars)</span>
+            </div>
+          </div>
+
+          <!-- Live Transcript Output Box -->
+          <div class="diag-transcript-display">
+            <div class="diag-section-label">Latest Raw Transcript Received from Browser Engine:</div>
+            <div class="diag-transcript-text" id="diag-raw-transcript">&lt;No speech transcript received yet&gt;</div>
+          </div>
+
+          <!-- 11-Event Lifecycle Checklist -->
+          <div class="diag-lifecycle-section">
+            <div class="diag-section-label">Browser Recognition Lifecycle Checklist (Real-Time Tracing):</div>
+            <div class="diag-events-grid" id="diag-events-grid">
+              <div class="diag-event-node" id="event-node-mic_clicked">
+                <span class="event-led gray" id="led-mic_clicked">●</span>
+                <span class="event-name">1. Mic Clicked</span>
+                <span class="event-meta" id="meta-mic_clicked">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-instance_created">
+                <span class="event-led gray" id="led-instance_created">●</span>
+                <span class="event-name">2. Instance Created</span>
+                <span class="event-meta" id="meta-instance_created">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-start_called">
+                <span class="event-led gray" id="led-start_called">●</span>
+                <span class="event-name">3. rec.start() Called</span>
+                <span class="event-meta" id="meta-start_called">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onstart">
+                <span class="event-led gray" id="led-onstart">●</span>
+                <span class="event-name">4. onstart</span>
+                <span class="event-meta" id="meta-onstart">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onaudiostart">
+                <span class="event-led gray" id="led-onaudiostart">●</span>
+                <span class="event-name">5. onaudiostart</span>
+                <span class="event-meta" id="meta-onaudiostart">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onsoundstart">
+                <span class="event-led gray" id="led-onsoundstart">●</span>
+                <span class="event-name">6. onsoundstart</span>
+                <span class="event-meta" id="meta-onsoundstart">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onspeechstart">
+                <span class="event-led gray" id="led-onspeechstart">●</span>
+                <span class="event-name">7. onspeechstart</span>
+                <span class="event-meta" id="meta-onspeechstart">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onresult">
+                <span class="event-led gray" id="led-onresult">●</span>
+                <span class="event-name">8. onresult</span>
+                <span class="event-meta" id="meta-onresult">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onspeechend">
+                <span class="event-led gray" id="led-onspeechend">●</span>
+                <span class="event-name">9. onspeechend</span>
+                <span class="event-meta" id="meta-onspeechend">Waiting</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onerror">
+                <span class="event-led gray" id="led-onerror">●</span>
+                <span class="event-name">10. onerror</span>
+                <span class="event-meta" id="meta-onerror">None</span>
+              </div>
+              <div class="diag-event-node" id="event-node-onend">
+                <span class="event-led gray" id="led-onend">●</span>
+                <span class="event-name">11. onend</span>
+                <span class="event-meta" id="meta-onend">Waiting</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware Mic RMS Sound Meter & Diagnostics -->
+          <div class="diag-hw-test-section">
+            <div class="diag-hw-test-header">
+              <span class="diag-section-label">Hardware Mic Live Signal Test (Isolated RMS Volume Meter):</span>
+              <button type="button" class="btn btn-sm btn-secondary" id="btn-test-hw-mic">
+                🎙️ Test Raw Mic Hardware Signal (5s)
+              </button>
+            </div>
+            <div class="hw-meter-wrap">
+              <div class="hw-meter-bar" id="hw-meter-bar"></div>
+            </div>
+            <div class="hw-meter-status" id="hw-meter-status">
+              Click above to verify whether your Windows microphone is physically delivering audio to Chrome.
+            </div>
+          </div>
+
+          <!-- Scrollable Real-Time Event Log Terminal -->
+          <div class="diag-terminal-section">
+            <div class="diag-section-label">Real-Time Event Stream Log:</div>
+            <div class="diag-log-terminal" id="diag-log-terminal" role="log" aria-live="polite">
+              <div class="diag-log-line init">[00:00:00.000] MargaFlow Voice Diagnostics initialized. Ready to trace speech recognition.</div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+        <!-- Foundation & Journey Engine Status Card -->
+        <div class="card foundation-card">
+          <div class="card-header">
+            <div class="card-icon-box">🚆</div>
+            <div>
+              <h3 class="card-title" data-i18n="foundationTitle">జర్నీ అండర్‌స్టాండింగ్ &amp; కాన్వర్సేషన్ ఇంజిన్</h3>
+              <p class="card-subtitle" data-i18n="foundationSubtitle">Milestone 3: Rule-based Extraction, City Aliases &amp; Ambiguity Clarification</p>
+            </div>
+          </div>
+          
+          <div class="card-body">
+            <p class="info-text" data-i18n="foundationDescription">
+              MargaFlow ప్రాజెక్ట్ జర్నీ ఇంజిన్ విజయవంతంగా ప్రారంభించబడింది. తెలుగు మరియు ఆంగ్ల ఇన్పుట్ నుండి ప్రారంభ మరియు గమ్యస్థానాలను గుర్తించడం, అపోలో హాస్పిటల్ వంటి అస్పష్ట ప్రదేశాలను స్పష్టం చేయడం మరియు సంభాషణ దశలను నిర్వహించడం పూర్తయింది.
+            </p>
+
+            <div class="meta-grid">
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="lblBackend">బ్యాకెండ్ ఇంజిన్:</span>
+                <span class="meta-val">FastAPI + Rule-Based Parser (Zero LLM)</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="lblFrontend">సంభాషణ ఎండ్ పాయింట్:</span>
+                <span class="meta-val code-val"><a href="/docs" target="_blank" rel="noopener">POST /api/turn</a></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="lblLanguage">సహాయక అలియాసెస్:</span>
+                <span class="meta-val">రాజమండ్రి/రాజమహేంద్రవరం, వైజాగ్, అపోలో</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label" data-i18n="lblApiStatus">API Health:</span>
+                <span class="meta-val code-val">
+                  <a href="/health" target="_blank" rel="noopener">/health</a>
+                  <span class="pill pill-success" id="api-pill">Online</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+        <!-- Core Architectural Principles Grid -->
+        <div class="pillars-section">
+          <h3 class="section-heading" data-i18n="pillarsHeading">MargaFlow ముఖ్య నిబంధనలు &amp; సిద్ధాంతాలు</h3>
+          <div class="pillars-grid">
+            <div class="pillar-card">
+              <div class="pillar-icon">🎯</div>
+              <h4 class="pillar-title" data-i18n="p1Title">స్పష్టమైన గమ్యస్థాన ఎంపిక</h4>
+              <p class="pillar-desc" data-i18n="p1Desc">
+                రెండు లేదా అంతకంటే ఎక్కువ స్టేషన్లు లేదా ఆసుపత్రి శాఖలు (ఉదా: అపోలో హాస్పిటల్స్) ఉన్నప్పుడు స్వయంచాలకంగా ఊహించకుండా స్పష్టత అడుగుతుంది.
+              </p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">🔒</div>
+              <h4 class="pillar-title" data-i18n="p2Title">స్థానిక నిర్వహణ &amp; జీరో API కీలు</h4>
+              <p class="pillar-desc" data-i18n="p2Desc">
+                ఎలాంటి క్లౌడ్ API కీలు అవసరం లేదు. అప్లికేషన్ స్థానికంగా నడుస్తుంది. బ్రౌజర్ స్పీచ్ రికగ్నిషన్‌కు ఇంటర్నెట్ అవసరం కావచ్చు, తెలుగు TTS లభ్యత పరికరంపై ఆధారపడుతుంది, మరియు టైపింగ్ ప్రత్యామ్నాయం ఎల్లప్పుడూ సిద్ధంగా ఉంటుంది.
+              </p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">♿</div>
+              <h4 class="pillar-title" data-i18n="p3Title">స్పర్శ మరియు టైపింగ్ ప్రత్యామ్నాయం</h4>
+              <p class="pillar-desc" data-i18n="p3Desc">
+                వాయిస్ పనిచేయకపోయినా లేదా రద్దీ వాతావరణంలో ఉన్నా ప్రయాణికులు టైప్ చేయడం లేదా ట్యాప్ చేయడం ద్వారా కొనసాగవచ్చు.
+              </p>
+            </div>
+
+            <div class="pillar-card">
+              <div class="pillar-icon">🗺️</div>
+              <h4 class="pillar-title" data-i18n="p4Title">చివరి మైలు దిశానిర్దేశం</h4>
+              <p class="pillar-desc" data-i18n="p4Desc">
+                కేవలం రైలు మాత్రమే కాకుండా, దిగిన స్టేషన్ నుండి మీ తుది గమ్యానికి ఎలా చేరుకోవాలో నడక/ఆటో/మెట్రో సూచనలు అందిస్తుంది.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Step Alert -->
+        <div class="alert-box">
+          <div class="alert-icon">💡</div>
+          <div class="alert-content">
+            <h4 class="alert-title" data-i18n="alertTitle">తదుపరి మైల్‌స్టోన్:</h4>
+            <p class="alert-text" data-i18n="alertText">
+              జర్నీ అండర్‌స్టాండింగ్ మరియు కాన్వర్సేషన్ ఇంజిన్ ధృవీకరణ పూర్తయిన తర్వాత, మైల్‌స్టోన్ 4 లో డెమో రైలు సమాచారం మరియు జర్నీ కార్డ్ ప్రదర్శన అనుసంధానించబడుతుంది.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <p class="footer-copy">
+        &copy; 2026 MargaFlow • Wispr Flow × Scaler India Runs on Voice Hackathon.
+      </p>
+      <p class="footer-note" data-i18n="footerNote">
+        గమనిక: ఈ అప్లికేషన్ డెమో ప్రయాణ సమాచారం కోసం మాత్రమే. లైవ్ టికెట్ బుకింగ్ లేదా రైలు లభ్యతను ఇది క్లెయిమ్ చేయదు.
+      </p>
+    </div>
+  </footer>
+
+  <!-- App Client Scripts -->
+  <script src="/js/voice.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
